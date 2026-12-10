@@ -118,6 +118,7 @@ function getRewards() {
                 tr.setAttribute('id', reward.id);
 
                 cell('Cannot', tr);
+                // id/title
                 let info = cell('', tr);
                 var d = document.createElement('div');
                 info.append(d);
@@ -125,7 +126,7 @@ function getRewards() {
                 var d = document.createElement('div');
                 info.append(d);
                 d.textContent = reward.title;
-
+                // image
                 let itd = cell('', tr);
                 itd.style.textAlign = 'center';
                 let iti = document.createElement('img');
@@ -137,9 +138,9 @@ function getRewards() {
                     iti.setAttribute('src', reward.default_image.url_1x);
                 }
                 itd.style.backgroundColor = reward.background_color;
-
+                // cost
                 cell(reward.cost, tr);
-
+                // things with quick controls
                 var td = tr.insertCell();
                 let enabler = colorCell((reward.is_enabled ? 'Enabled' : 'Disabled'), td, reward.is_enabled);
                 enabler.setAttribute('data-toggle', 'is_enabled');
@@ -149,12 +150,12 @@ function getRewards() {
                 pauser.setAttribute('data-toggle', 'is_paused');
                 pauser.setAttribute('data-id', reward.id);
                 cell((reward.should_redemptions_skip_request_queue ? 'Skips' : 'Need Mod'), tr);
-
+                // user prompt
                 cell(reward.prompt, tr);
-
+                // user needs to send text
                 var td = tr.insertCell();
                 colorCell((reward.is_user_input_required ? 'IsReq' : ''), td, reward.is_user_input_required);
-
+                // slow controls
                 let edit = cell('', tr);
                 edit.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/></svg>';
                 edit.classList.add('edit_reward');
@@ -219,6 +220,12 @@ function getRewardsManage() {
     });
 }
 
+function cell(value, row) {
+    let td = document.createElement('td');
+    row.append(td);
+    td.textContent = value;
+    return td;
+}
 function colorCell(text, td, value) {
     td.textContent = text;
     if (value) {
@@ -226,13 +233,6 @@ function colorCell(text, td, value) {
     } else {
         td.style.backgroundColor = 'red';
     }
-    return td;
-}
-
-function cell(value, row) {
-    let td = document.createElement('td');
-    row.append(td);
-    td.textContent = value;
     return td;
 }
 
@@ -269,7 +269,7 @@ function deleteReward(id) {
     });
 }
 
-// ui
+// simple ui for the form
 is_max_per_stream_enabled.addEventListener('change', (e) => {
     if (e.target.checked) {
         max_per_stream.removeAttribute('disabled');
@@ -314,8 +314,9 @@ function updateDisables() {
         global_cooldown_seconds.setAttribute('disabled', 'disabled');
     }
 }
+// simple ui for the form
 
-
+// slow controls
 output.addEventListener('click', (e) => {
     let rewardID = e.target.getAttribute('data-id');
     console.log('clicked on output', rewardID);
@@ -442,6 +443,7 @@ async function startEdit(rewardID) {
 
     updateDisables();
     // show
+    document.getElementById('submitter') = 'Update Reward';
     myshittymodal.classList.add('show');
 }
 
@@ -466,7 +468,8 @@ mknew.addEventListener('click', (e) => {
     document.querySelector('[name="global_cooldown_seconds"]').value = '';
 
     updateDisables();
-
+    // show
+    document.getElementById('submitter').value = 'Create Reward';
     myshittymodal.classList.add('show');
 });
 createorupdate.addEventListener('submit', (e) => {
