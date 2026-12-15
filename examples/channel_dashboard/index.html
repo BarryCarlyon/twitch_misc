@@ -153,6 +153,10 @@
                             <td>Comp 2<br /><select name="extension_comp2" id="extension_comp2"></select></td>
                         </tr>
                         <tr>
+                            <td></td>
+                            <td>Comp 3<br /><select name="extension_comp3" id="extension_comp3"></select></td>
+                        </tr>
+                        <tr>
                             <td colspan="3">
                                 <table class="noborder">
                                     <tr>
@@ -387,6 +391,7 @@
             extension_overlay.innerHTML = '<option value="">-Empty-</option>';
             extension_comp1.innerHTML = '<option value="">-Empty-</option>';
             extension_comp2.innerHTML = '<option value="">-Empty-</option>';
+            extension_comp3.innerHTML = '<option value="">-Empty-</option>';
             extension_panel1.innerHTML = '<option value="">-Empty-</option>';
             extension_panel2.innerHTML = '<option value="">-Empty-</option>';
             extension_panel3.innerHTML = '<option value="">-Empty-</option>';
@@ -406,6 +411,7 @@
                     if (type.includes('component')) {
                         extension_comp1.append(opt.cloneNode(true));
                         extension_comp2.append(opt.cloneNode(true));
+                        extension_comp3.append(opt.cloneNode(true));
                     }
                     if (type.includes('panel')) {
                         extension_panel1.append(opt.cloneNode(true));
@@ -457,8 +463,10 @@
                                 case 'component':
                                     if (slot == "1") {
                                         extension_comp1.value = `${id}-${version}`;
-                                    } else {
+                                    } else if (slot == "2") {
                                         extension_comp2.value = `${id}-${version}`;
+                                    } else {
+                                        extension_comp3.value = `${id}-${version}`;
                                     }
                                     break;
                                 case 'panel':
@@ -568,6 +576,9 @@
                         },
                         "2": {
                             active: false
+                        },
+                        "3": {
+                            active: false
                         }
                     },
                     panel: {
@@ -603,6 +614,14 @@
             if (extension_comp2.value != '') {
                 let [ id, version ] = extension_comp2.value.split('-');
                 payload.data.component["2"] = {
+                    active: true,
+                    id,
+                    version
+                }
+            }
+            if (extension_comp3.value != '') {
+                let [ id, version ] = extension_comp3.value.split('-');
+                payload.data.component["3"] = {
                     active: true,
                     id,
                     version
